@@ -1,0 +1,5 @@
+.sagittarius
+.bench/
+tests/.out/
+examples/output_files_directory/
+*~

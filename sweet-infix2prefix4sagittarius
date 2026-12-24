@@ -1,0 +1,6 @@
+#!/bin/sh
+# The parser of Scheme+ for Sagittarius (SRFI 110) :
+#   sweet-infix2prefix4sagittarius [--verbose] program+.scm > program.sps
+# SAGITTARIUS : the Sagittarius to use (by default the one of make , written in .sagittarius)
+D=$(cd "$(dirname "$0")" && pwd)
+exec "$D/tools/run-program.sh" "$D/sweet-infix2prefix4sagittarius.sps" "$@"

@@ -30,7 +30,6 @@
 	      ... condition define-syntax let syntax-rules _)
 	(rename (only (rnrs) do)
 	      (do do-scheme))
-	(only (Scheme+ sagittarius-names) void)
 	(except (Scheme+ sagittarius-compat) do))
 
 
@@ -187,10 +186,10 @@
     ((do ((variable init step ...) ...) (test expr ...))
      (do-scheme ((variable init step ...) ...) (test expr ...)))
 
-    ;; original do from scheme , its body can contain definitions as in Scheme+ (let () is free at run time , the
-    ;; (void) allows a body that ends with a definition : the value of the body is not used)
+    ;; original do from scheme , its body can contain definitions as in Scheme+ , it can not end with one (the do of this
+    ;; Scheme accepts them)
     ((do ((variable init step ...) ...) (test expr ...) body ...)
-     (do-scheme ((variable init step ...) ...) (test expr ...) (let () body ... (void))))
+     (do-scheme ((variable init step ...) ...) (test expr ...) body ...))
 
     ;; do from scheme+
     ((do b1 ...
